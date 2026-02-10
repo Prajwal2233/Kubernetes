@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-service
+spec:
+  type: NodePort
+  # selector should be at same level as type
+  selector:
+    app: devops
+  # ports should be at same level as selector, not nested under it
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
